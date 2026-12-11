@@ -15,16 +15,17 @@ codeunit 84359 "DocAttachmentBridge"
     /// <param name="DocumentAttachment"></param>
     /// <param name="AttachmentIsAvailable">Return Value</param>
     /// <param name="IsHandled"></param>
-    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeHasContent, '', false, false)]
-    local procedure DocumentAttachment_OnBeforeHasContent(var DocumentAttachment: Record "Document Attachment"; var AttachmentIsAvailable: Boolean; var IsHandled: Boolean)
-    begin
-        if not GetAttachmentFileAccount(DocumentAttachment) then
-            exit;
-        FileStore.Initialize(TempFileAccount);
-        AttachmentIsAvailable := FileStore.FileExists(DocumentAttachment.kd_ex_FileName);
-        if AttachmentIsAvailable then
-            IsHandled := true;
-    end;
+
+    //    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeHasContent, '', false, false)]
+    //    local procedure DocumentAttachment_OnBeforeHasContent(var DocumentAttachment: Record "Document Attachment"; var AttachmentIsAvailable: Boolean; var IsHandled: Boolean)
+    //    begin
+    //        if not GetAttachmentFileAccount(DocumentAttachment) then
+    //            exit;
+    //        FileStore.Initialize(TempFileAccount);
+    //        AttachmentIsAvailable := FileStore.FileExists(DocumentAttachment.kd_ex_FileName);
+    //        if AttachmentIsAvailable then
+    //            IsHandled := true;
+    //    end;
 
 
     /// <summary>
@@ -34,22 +35,23 @@ codeunit 84359 "DocAttachmentBridge"
     /// <param name="AttachmentInStream">File content to store</param>
     /// <param name="FileName"></param>
     /// <param name="IsHandled"></param>
-    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeImportFromStream, '', false, false)]
-    local procedure DocumentAttachment_OnBeforeImportFromStream(var DocumentAttachment: Record "Document Attachment"; var AttachmentInStream: InStream; var FileName: Text; var IsHandled: Boolean)
 
-    begin
-        if AttachmentInStream.Length = 0 then  //return to hit error
-            exit;
-        if not GetFileAccountFromScenario() then
-            exit;
-
-        FileStore.Initialize(TempFileAccount);
-        DocumentAttachment.kd_ex_FileName := StoragePath(DocumentAttachment);
-        IsHandled := FileStore.CreateFile(DocumentAttachment.kd_ex_FileName, AttachmentInStream);
-        if IsHandled then
-            DocumentAttachment.kd_ex_FileAccount := TempFileAccount."Account Id";
-        //DocumentAttachment.kd_ex_FileAccount := TempFileAccount.SystemId;
-    end;
+    //    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeImportFromStream, '', false, false)]
+    //    local procedure DocumentAttachment_OnBeforeImportFromStream(var DocumentAttachment: Record "Document Attachment"; var AttachmentInStream: InStream; var FileName: Text; var IsHandled: Boolean)
+    //
+    //    begin
+    //        if AttachmentInStream.Length = 0 then  //return to hit error
+    //            exit;
+    //        if not GetFileAccountFromScenario() then
+    //            exit;
+    //
+    //        FileStore.Initialize(TempFileAccount);
+    //        DocumentAttachment.kd_ex_FileName := StoragePath(DocumentAttachment);
+    //        IsHandled := FileStore.CreateFile(DocumentAttachment.kd_ex_FileName, AttachmentInStream);
+    //        if IsHandled then
+    //            DocumentAttachment.kd_ex_FileAccount := TempFileAccount."Account Id";
+    //        //DocumentAttachment.kd_ex_FileAccount := TempFileAccount.SystemId;
+    //    end;
 
 
     /// <summary>
@@ -58,20 +60,22 @@ codeunit 84359 "DocAttachmentBridge"
     /// <param name="DocumentAttachment"></param>
     /// <param name="AttachmentOutStream">Return value - the content of the file</param>
     /// <param name="IsHandled"></param>
-    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeExportToStream, '', false, false)]
-    local procedure DocumentAttachment_OnBeforeExportToStream(var DocumentAttachment: Record "Document Attachment"; var AttachmentOutStream: OutStream; var IsHandled: Boolean)
-    var
-        FileInStr: InStream;
-    begin
-        if not GetAttachmentFileAccount(DocumentAttachment) then
-            exit;
-        FileStore.Initialize(TempFileAccount);
 
-        if not FileStore.GetFile(DocumentAttachment.kd_ex_FileName, FileInStr) then
-            exit;
-        CopyStream(AttachmentOutStream, FileInStr);
-        IsHandled := true;
-    end;
+
+    //    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeExportToStream, '', false, false)]
+    //    local procedure DocumentAttachment_OnBeforeExportToStream(var DocumentAttachment: Record "Document Attachment"; var AttachmentOutStream: OutStream; var IsHandled: Boolean)
+    //    var
+    //        FileInStr: InStream;
+    //    begin
+    //        if not GetAttachmentFileAccount(DocumentAttachment) then
+    //            exit;
+    //        FileStore.Initialize(TempFileAccount);
+    //
+    //        if not FileStore.GetFile(DocumentAttachment.kd_ex_FileName, FileInStr) then
+    //            exit;
+    //        CopyStream(AttachmentOutStream, FileInStr);
+    //        IsHandled := true;
+    //    end;
 
     /// <summary>
     /// Fetches external file content and stores in TempBlob
@@ -79,22 +83,24 @@ codeunit 84359 "DocAttachmentBridge"
     /// <param name="DocumentAttachment"></param>
     /// <param name="TempBlob">Return Value</param>
     /// <param name="IsHandled"></param>
-    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeGetAsTempBlob, '', false, false)]
-    local procedure DocumentAttachment_OnBeforeGetAsTempBlob(var DocumentAttachment: Record "Document Attachment"; var TempBlob: Codeunit "Temp Blob"; var IsHandled: Boolean)
-    var
-        FileInStr: InStream;
-        FileOutStr: OutStream;
-    begin
-        if not GetAttachmentFileAccount(DocumentAttachment) then
-            exit;
-        FileStore.Initialize(TempFileAccount);
 
-        if not FileStore.GetFile(DocumentAttachment.kd_ex_FileName, FileInStr) then
-            exit;
-        TempBlob.CreateOutStream(FileOutStr);
-        CopyStream(FileOutStr, FileInStr);
-        IsHandled := true;
-    end;
+
+    //    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeGetAsTempBlob, '', false, false)]
+    //    local procedure DocumentAttachment_OnBeforeGetAsTempBlob(var DocumentAttachment: Record "Document Attachment"; var TempBlob: Codeunit "Temp Blob"; var IsHandled: Boolean)
+    //    var
+    //        FileInStr: InStream;
+    //        FileOutStr: OutStream;
+    //    begin
+    //        if not GetAttachmentFileAccount(DocumentAttachment) then
+    //            exit;
+    //        FileStore.Initialize(TempFileAccount);
+    //
+    //        if not FileStore.GetFile(DocumentAttachment.kd_ex_FileName, FileInStr) then
+    //            exit;
+    //        TempBlob.CreateOutStream(FileOutStr);
+    //        CopyStream(FileOutStr, FileInStr);
+    //        IsHandled := true;
+    //    end;
 
 
     /// <summary>
@@ -103,19 +109,21 @@ codeunit 84359 "DocAttachmentBridge"
     /// <param name="Rec"></param>
     /// <param name="ContentType">Return Value - a Mime Type</param>
     /// <param name="IsHandled"></param>
-    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeGetContentType, '', false, false)]
-    local procedure DocumentAttachment_OnBeforeGetContentType(var Rec: Record "Document Attachment"; var ContentType: Text[100]; var IsHandled: Boolean)
-    var
-        TempMedia: Record "Tenant Media" temporary;
-        AttachmentInStream: InStream;
-    begin
-        TempMedia.Content.CreateInStream(AttachmentInStream);
-        if not GetFileContent(Rec, AttachmentInStream) then
-            exit;
-        TempMedia.Insert(true);
-        ContentType := TempMedia."Mime Type";
-        IsHandled := true;
-    end;
+
+
+    //    [EventSubscriber(ObjectType::Table, database::"Document Attachment", OnBeforeGetContentType, '', false, false)]
+    //    local procedure DocumentAttachment_OnBeforeGetContentType(var Rec: Record "Document Attachment"; var ContentType: Text[100]; var IsHandled: Boolean)
+    //    var
+    //        TempMedia: Record "Tenant Media" temporary;
+    //        AttachmentInStream: InStream;
+    //    begin
+    //        TempMedia.Content.CreateInStream(AttachmentInStream);
+    //        if not GetFileContent(Rec, AttachmentInStream) then
+    //            exit;
+    //        TempMedia.Insert(true);
+    //        ContentType := TempMedia."Mime Type";
+    //        IsHandled := true;
+    //    end;
 
     //TODO - address scenarios where the ile iis opened / shared on onedrive.
 

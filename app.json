@@ -2,7 +2,7 @@
   "id": "473c2f91-8d8f-4596-a186-f80eb39d4289",
   "name": "ExternDocAttach",
   "publisher": "Kodoo Consulting Ltd.",
-  "version": "26.0.0.0",
+  "version": "28.9.9.9",
   "brief": "Store document attachments externally",
   "description": "Store document attachments using external file stores such as Aure Blob Storage - rahter than within the BC database",
   "privacyStatement": "https://github.com/jamescs50/BC-ExternalDocumentAttachments",
@@ -10,7 +10,14 @@
   "help": "https://github.com/jamescs50/BC-ExternalDocumentAttachments",
   "url": "https://github.com/jamescs50/BC-ExternalDocumentAttachments",
   "logo": "res/KodooHead.png",
-  "dependencies": [  ],
+  "dependencies": [
+    {
+      "id": "5f2e93a0-6083-4718-b05a-7ac89be5644d",
+      "name": "External Storage - Document Attachments",
+      "publisher": "Microsoft",
+      "version": "28.0.0.0"
+    }
+  ],
   "screenshots": [],
   "platform": "1.0.0.0",
   "application": "26.0.0.0",

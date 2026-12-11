@@ -1,3 +1,9 @@
+### Update - Obsolete
+
+This app is superseded by the [External Storage - Document Attachments](https://github.com/microsoft/BCApps/tree/main/src/Apps/W1/External%20Storage%20-%20Document%20Attachments) App from Microsoft. 
+
+To my knowledge this app was never used in production so I have not created a migration process. Please reach out if this is required.
+
 ### Store document attachments using External File Storage.
 
 NB: it is likely that this app will be obsoleted by standard functionality - 
